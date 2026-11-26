@@ -1,0 +1,168 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10151f">
+<title>DeskNova | Upgrade Your Workspace</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#10151f;color:white;line-height:1.6}
+header{padding:20px 7%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #283344}
+.logo{font-size:25px;font-weight:800;letter-spacing:-1px}
+.logo span{color:#19a8ff}
+nav a{color:white;text-decoration:none;margin-left:20px;font-size:14px}
+.hero{padding:85px 7%;background:linear-gradient(120deg,#10151f,#172b42);text-align:center}
+.hero h1{font-size:clamp(38px,7vw,65px);line-height:1.1;margin-bottom:20px}
+.hero h1 span{color:#19a8ff}
+.hero p{color:#bdc9d8;max-width:550px;margin:0 auto 28px}
+.btn{display:inline-block;background:#19a8ff;color:#08111c;padding:13px 25px;border-radius:6px;text-decoration:none;font-weight:bold;border:0;cursor:pointer}
+.section{padding:65px 7%}
+.section h2{text-align:center;font-size:30px;margin-bottom:12px}
+.subtitle{text-align:center;color:#aab7c7;margin-bottom:35px}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:22px}
+.product{background:#1b2635;border:1px solid #2b3b50;border-radius:12px;overflow:hidden}
+.product img{width:100%;height:190px;object-fit:cover;background:#263448}
+.product-info{padding:18px}
+.product h3{font-size:18px;margin-bottom:7px}
+.product p{color:#b6c2d1;font-size:13px;margin-bottom:12px}
+.price{font-size:20px;color:#19a8ff;font-weight:bold;margin-bottom:12px}
+.product button{width:100%}
+.about{background:#182332;text-align:center}
+.about p{max-width:650px;margin:15px auto;color:#c0cbd9}
+.features{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:18px;margin-top:30px}
+.feature{padding:22px;background:#202e40;border-radius:10px}
+footer{padding:35px 7%;text-align:center;color:#9caaba;border-top:1px solid #293647}
+footer a{color:#19a8ff;text-decoration:none}
+.cart{position:fixed;right:18px;bottom:18px;background:#19a8ff;color:#07111b;border:0;border-radius:30px;padding:14px 20px;font-weight:bold;cursor:pointer}
+#cartMessage{position:fixed;bottom:75px;right:18px;background:#263448;padding:12px 18px;border-radius:8px;display:none}
+@media(max-width:600px){
+header{padding:16px 5%;flex-wrap:wrap;gap:12px}
+nav a{margin-left:10px;font-size:12px}
+.hero{padding:65px 6%}
+.section{padding:50px 5%}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">DESK<span>NOVA</span></div>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#shop">Shop</a>
+    <a href="#about">About</a>
+  </nav>
+</header>
+
+<section class="hero" id="home">
+  <h1>Upgrade Your <span>Workspace.</span></h1>
+  <p>Discover smart desk accessories designed to make your everyday workspace more organized, comfortable and productive.</p>
+  <a href="#shop" class="btn">EXPLORE COLLECTION</a>
+</section>
+
+<section class="section" id="shop">
+  <h2>Featured Collection</h2>
+  <p class="subtitle">Smart accessories for better workspaces.</p>
+
+  <div class="products">
+
+    <div class="product">
+      <img src="https://images.unsplash.com/photo-1585790050230-5dd28404ccb9?w=600" alt="Phone stand">
+      <div class="product-info">
+        <h3>Adjustable Phone Stand</h3>
+        <p>A convenient stand for your everyday desk setup.</p>
+        <div class="price">$19.99</div>
+        <button class="btn" onclick="addCart('Adjustable Phone Stand')">Add to cart</button>
+      </div>
+    </div>
+
+    <div class="product">
+      <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600" alt="Cable organizer">
+      <div class="product-info">
+        <h3>Cable Organizer</h3>
+        <p>Keep everyday desk cables neatly organized.</p>
+        <div class="price">$12.99</div>
+        <button class="btn" onclick="addCart('Cable Organizer')">Add to cart</button>
+      </div>
+    </div>
+
+    <div class="product">
+      <img src="https://images.unsplash.com/photo-1527864550417-7fd91fc51a46?w=600" alt="Laptop desk setup">
+      <div class="product-info">
+        <h3>Foldable Laptop Stand</h3>
+        <p>A practical accessory for your workspace.</p>
+        <div class="price">$29.99</div>
+        <button class="btn" onclick="addCart('Foldable Laptop Stand')">Add to cart</button>
+      </div>
+    </div>
+
+    <div class="product">
+      <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=600" alt="Desk workspace">
+      <div class="product-info">
+        <h3>Desk Essentials</h3>
+        <p>Explore accessories for a cleaner desk setup.</p>
+        <div class="price">$24.99</div>
+        <button class="btn" onclick="addCart('Desk Essentials')">Add to cart</button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section class="section about" id="about">
+  <h2>About DeskNova</h2>
+  <p>DeskNova is a technology accessories brand focused on making everyday workspaces more functional, organized and enjoyable.</p>
+
+  <div class="features">
+    <div class="feature">
+      <h3>Smart Design</h3>
+      <p>Practical everyday accessories.</p>
+    </div>
+    <div class="feature">
+      <h3>Modern Style</h3>
+      <p>Clean designs for modern workspaces.</p>
+    </div>
+    <div class="feature">
+      <h3>Everyday Utility</h3>
+      <p>Small improvements to your workspace.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="logo">DESK<span>NOVA</span></div>
+  <p>Upgrade Your Workspace.</p>
+  <p>Contact: hello@desknova.example</p>
+  <p>© 2026 DeskNova. All rights reserved.</p>
+  <p>Demo storefront — products are not currently available for purchase.</p>
+</footer>
+
+<button class="cart" onclick="showCart()">Cart (<span id="count">0</span>)</button>
+<div id="cartMessage"></div>
+
+<script>
+let cart = [];
+
+function addCart(product) {
+  cart.push(product);
+  document.getElementById('count').textContent = cart.length;
+  const message = document.getElementById('cartMessage');
+  message.textContent = product + ' added to demo cart!';
+  message.style.display = 'block';
+  setTimeout(() => message.style.display = 'none', 2500);
+}
+
+function showCart() {
+  if(cart.length === 0) {
+    alert('Your demo cart is empty.');
+  } else {
+    alert('Demo cart:\n' + cart.join('\n') +
+    '\n\nThis is a demonstration only. Checkout is not enabled.');
+  }
+}
+</script>
+
+</body>
+</html>
