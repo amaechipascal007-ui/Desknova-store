@@ -4,44 +4,174 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#10151f">
-<title>DeskNova | Upgrade Your Workspace</title>
+<meta name="theme-color" content="#090e18">
+<title>DeskNova | Modern Workspace Essentials</title>
 <style>
+:root{
+  --bg:#090e18;
+  --panel:#151f2e;
+  --blue:#19a8ff;
+  --white:#fff;
+  --muted:#aab7c7;
+}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Arial,sans-serif;background:#10151f;color:white;line-height:1.6}
-header{padding:20px 7%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #283344}
-.logo{font-size:25px;font-weight:800;letter-spacing:-1px}
-.logo span{color:#19a8ff}
-nav a{color:white;text-decoration:none;margin-left:20px;font-size:14px}
-.hero{padding:85px 7%;background:linear-gradient(120deg,#10151f,#172b42);text-align:center}
-.hero h1{font-size:clamp(38px,7vw,65px);line-height:1.1;margin-bottom:20px}
-.hero h1 span{color:#19a8ff}
-.hero p{color:#bdc9d8;max-width:550px;margin:0 auto 28px}
-.btn{display:inline-block;background:#19a8ff;color:#08111c;padding:13px 25px;border-radius:6px;text-decoration:none;font-weight:bold;border:0;cursor:pointer}
+html{scroll-behavior:smooth}
+body{
+  font-family:Arial,sans-serif;
+  background:var(--bg);
+  color:var(--white);
+  line-height:1.6;
+}
+header{
+  position:sticky;top:0;z-index:5;
+  background:#090e18;
+  border-bottom:1px solid #273449;
+  padding:17px 7%;
+  display:flex;justify-content:space-between;
+  align-items:center;gap:15px;
+}
+.logo{font-size:25px;font-weight:900;letter-spacing:-1px}
+.logo span{color:var(--blue)}
+nav{display:flex;gap:20px}
+nav a{color:white;text-decoration:none;font-size:14px}
+nav a:hover{color:var(--blue)}
+.hero{
+  padding:90px 7%;
+  text-align:center;
+  background:radial-gradient(ellipse at top,#173755,#090e18 70%);
+}
+.tag{
+  display:inline-block;color:var(--blue);
+  border:1px solid #176a9f;border-radius:30px;
+  padding:6px 14px;font-size:12px;margin-bottom:20px;
+}
+.hero h1{
+  font-size:clamp(38px,7vw,65px);
+  line-height:1.1;margin-bottom:20px;
+}
+.hero h1 span{color:var(--blue)}
+.hero p{
+  max-width:560px;margin:0 auto 28px;
+  color:var(--muted);
+}
+.btn{
+  display:inline-block;background:var(--blue);
+  color:#06111e;padding:13px 23px;
+  border:0;border-radius:7px;
+  font-weight:bold;text-decoration:none;
+  cursor:pointer;
+}
+.btn:hover{background:#64c5ff}
 .section{padding:65px 7%}
-.section h2{text-align:center;font-size:30px;margin-bottom:12px}
-.subtitle{text-align:center;color:#aab7c7;margin-bottom:35px}
-.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:22px}
-.product{background:#1b2635;border:1px solid #2b3b50;border-radius:12px;overflow:hidden}
-.product img{width:100%;height:190px;object-fit:cover;background:#263448}
-.product-info{padding:18px}
-.product h3{font-size:18px;margin-bottom:7px}
-.product p{color:#b6c2d1;font-size:13px;margin-bottom:12px}
-.price{font-size:20px;color:#19a8ff;font-weight:bold;margin-bottom:12px}
+.heading{text-align:center;margin-bottom:30px}
+.heading h2{font-size:30px}
+.heading p{color:var(--muted);margin-top:7px}
+.shop-tools{
+  max-width:500px;margin:0 auto 30px;
+}
+.shop-tools input{
+  width:100%;padding:14px 17px;
+  background:var(--panel);color:white;
+  border:1px solid #34465e;border-radius:8px;
+  font-size:15px;outline:none;
+}
+.shop-tools input:focus{border-color:var(--blue)}
+.products{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:20px;
+}
+.product{
+  background:var(--panel);
+  border:1px solid #26374c;
+  border-radius:12px;overflow:hidden;
+  transition:transform .2s;
+}
+.product:hover{transform:translateY(-4px)}
+.product-art{
+  height:170px;display:flex;
+  justify-content:center;align-items:center;
+  background:linear-gradient(135deg,#172e45,#0e1725);
+  font-size:76px;
+}
+.product-info{padding:17px}
+.product h3{font-size:17px;margin-bottom:7px}
+.product p{color:var(--muted);font-size:13px;min-height:42px}
+.price{color:var(--blue);font-size:21px;font-weight:bold;margin:12px 0}
 .product button{width:100%}
-.about{background:#182332;text-align:center}
-.about p{max-width:650px;margin:15px auto;color:#c0cbd9}
-.features{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:18px;margin-top:30px}
-.feature{padding:22px;background:#202e40;border-radius:10px}
-footer{padding:35px 7%;text-align:center;color:#9caaba;border-top:1px solid #293647}
-footer a{color:#19a8ff;text-decoration:none}
-.cart{position:fixed;right:18px;bottom:18px;background:#19a8ff;color:#07111b;border:0;border-radius:30px;padding:14px 20px;font-weight:bold;cursor:pointer}
-#cartMessage{position:fixed;bottom:75px;right:18px;background:#263448;padding:12px 18px;border-radius:8px;display:none}
-@media(max-width:600px){
-header{padding:16px 5%;flex-wrap:wrap;gap:12px}
-nav a{margin-left:10px;font-size:12px}
-.hero{padding:65px 6%}
-.section{padding:50px 5%}
+.empty{text-align:center;color:var(--muted);padding:25px;display:none}
+.about{
+  background:#131e2d;text-align:center;
+}
+.about>p{
+  max-width:650px;margin:15px auto;
+  color:var(--muted);
+}
+.features{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:18px;margin-top:30px;
+}
+.feature{
+  background:#1d2a3b;border-radius:10px;
+  padding:22px;
+}
+.feature .symbol{font-size:28px}
+.feature h3{margin:8px 0}
+.feature p{font-size:14px;color:var(--muted)}
+footer{
+  padding:35px 7%;text-align:center;
+  color:var(--muted);font-size:13px;
+}
+footer .logo{margin-bottom:8px}
+footer a{color:var(--blue);text-decoration:none}
+.cart-button{
+  position:fixed;bottom:18px;right:18px;z-index:8;
+  border:0;border-radius:30px;padding:14px 20px;
+  background:var(--blue);color:#06111e;
+  font-weight:bold;cursor:pointer;
+}
+.cart-panel{
+  display:none;position:fixed;inset:0;z-index:10;
+  background:#000b;justify-content:center;align-items:center;
+  padding:15px;
+}
+.cart-box{
+  background:#172333;border:1px solid #354960;
+  width:100%;max-width:450px;max-height:85vh;
+  overflow:auto;border-radius:14px;padding:22px;
+}
+.cart-top{display:flex;justify-content:space-between;align-items:center}
+.close{
+  background:none;border:0;color:white;
+  font-size:27px;cursor:pointer;
+}
+.cart-item{
+  display:flex;justify-content:space-between;
+  gap:10px;padding:14px 0;
+  border-bottom:1px solid #34465b;
+}
+.quantity{display:flex;align-items:center;gap:10px}
+.quantity button{
+  width:28px;height:28px;border:0;
+  border-radius:5px;background:var(--blue);
+  font-weight:bold;cursor:pointer;
+}
+.total{font-size:20px;font-weight:bold;margin:20px 0}
+.note{color:var(--muted);font-size:12px;margin-top:12px}
+@media(max-width:850px){
+  .products{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:520px){
+  header{padding:15px 5%;flex-wrap:wrap}
+  .logo{font-size:22px}
+  nav{gap:14px}
+  nav a{font-size:12px}
+  .hero{padding:65px 6%}
+  .section{padding:48px 5%}
+  .products{grid-template-columns:1fr}
+  .product-art{height:190px}
+  .features{grid-template-columns:1fr}
 }
 </style>
 </head>
@@ -57,76 +187,94 @@ nav a{margin-left:10px;font-size:12px}
 </header>
 
 <section class="hero" id="home">
+  <div class="tag">SMARTER WORKSPACE. BETTER EVERYDAY.</div>
   <h1>Upgrade Your <span>Workspace.</span></h1>
-  <p>Discover smart desk accessories designed to make your everyday workspace more organized, comfortable and productive.</p>
+  <p>Discover modern desk accessories designed to bring
+  organization, comfort and simplicity to your everyday setup.</p>
   <a href="#shop" class="btn">EXPLORE COLLECTION</a>
 </section>
 
 <section class="section" id="shop">
-  <h2>Featured Collection</h2>
-  <p class="subtitle">Smart accessories for better workspaces.</p>
+  <div class="heading">
+    <h2>Explore Our Collection</h2>
+    <p>Thoughtful essentials for your modern workspace.</p>
+  </div>
 
-  <div class="products">
+  <div class="shop-tools">
+    <input id="search" type="search"
+      placeholder="Search desk accessories..."
+      oninput="filterProducts()">
+  </div>
 
-    <div class="product">
-      <img src="https://images.unsplash.com/photo-1585790050230-5dd28404ccb9?w=600" alt="Phone stand">
+  <div class="products" id="products">
+
+    <article class="product" data-name="adjustable phone stand">
+      <div class="product-art">📱</div>
       <div class="product-info">
         <h3>Adjustable Phone Stand</h3>
-        <p>A convenient stand for your everyday desk setup.</p>
+        <p>A practical stand for hands-free viewing at your desk.</p>
         <div class="price">$19.99</div>
-        <button class="btn" onclick="addCart('Adjustable Phone Stand')">Add to cart</button>
+        <button class="btn" onclick="addCart(0)">Add to cart</button>
       </div>
-    </div>
+    </article>
 
-    <div class="product">
-      <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600" alt="Cable organizer">
+    <article class="product" data-name="cable organizer">
+      <div class="product-art">🔌</div>
       <div class="product-info">
         <h3>Cable Organizer</h3>
-        <p>Keep everyday desk cables neatly organized.</p>
+        <p>Keep your workspace cables neat and organized.</p>
         <div class="price">$12.99</div>
-        <button class="btn" onclick="addCart('Cable Organizer')">Add to cart</button>
+        <button class="btn" onclick="addCart(1)">Add to cart</button>
       </div>
-    </div>
+    </article>
 
-    <div class="product">
-      <img src="https://images.unsplash.com/photo-1527864550417-7fd91fc51a46?w=600" alt="Laptop desk setup">
+    <article class="product" data-name="foldable laptop stand">
+      <div class="product-art">💻</div>
       <div class="product-info">
         <h3>Foldable Laptop Stand</h3>
-        <p>A practical accessory for your workspace.</p>
+        <p>A compact accessory for a more organized desk.</p>
         <div class="price">$29.99</div>
-        <button class="btn" onclick="addCart('Foldable Laptop Stand')">Add to cart</button>
+        <button class="btn" onclick="addCart(2)">Add to cart</button>
       </div>
-    </div>
+    </article>
 
-    <div class="product">
-      <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=600" alt="Desk workspace">
+    <article class="product" data-name="desk essentials">
+      <div class="product-art">⌨️</div>
       <div class="product-info">
         <h3>Desk Essentials</h3>
-        <p>Explore accessories for a cleaner desk setup.</p>
+        <p>Everyday accessories for a cleaner desk setup.</p>
         <div class="price">$24.99</div>
-        <button class="btn" onclick="addCart('Desk Essentials')">Add to cart</button>
+        <button class="btn" onclick="addCart(3)">Add to cart</button>
       </div>
-    </div>
+    </article>
 
   </div>
+  <div class="empty" id="empty">No matching products found.</div>
 </section>
 
 <section class="section about" id="about">
-  <h2>About DeskNova</h2>
-  <p>DeskNova is a technology accessories brand focused on making everyday workspaces more functional, organized and enjoyable.</p>
+  <div class="heading">
+    <h2>About DeskNova</h2>
+  </div>
+  <p>DeskNova is a modern technology accessories brand
+  focused on making everyday workspaces more functional,
+  organized and enjoyable.</p>
 
   <div class="features">
     <div class="feature">
+      <div class="symbol">⚡</div>
       <h3>Smart Design</h3>
-      <p>Practical everyday accessories.</p>
+      <p>Practical accessories for everyday work.</p>
     </div>
     <div class="feature">
+      <div class="symbol">✦</div>
       <h3>Modern Style</h3>
       <p>Clean designs for modern workspaces.</p>
     </div>
     <div class="feature">
+      <div class="symbol">◈</div>
       <h3>Everyday Utility</h3>
-      <p>Small improvements to your workspace.</p>
+      <p>Simple additions to your desk setup.</p>
     </div>
   </div>
 </section>
@@ -134,34 +282,126 @@ nav a{margin-left:10px;font-size:12px}
 <footer>
   <div class="logo">DESK<span>NOVA</span></div>
   <p>Upgrade Your Workspace.</p>
-  <p>Contact: hello@desknova.example</p>
+  <p>Contact: Replace with your business email</p>
   <p>© 2026 DeskNova. All rights reserved.</p>
-  <p>Demo storefront — products are not currently available for purchase.</p>
+  <p>Demonstration storefront. Products and prices are illustrative.</p>
 </footer>
 
-<button class="cart" onclick="showCart()">Cart (<span id="count">0</span>)</button>
-<div id="cartMessage"></div>
+<button class="cart-button" onclick="openCart()">
+  🛒 Cart (<span id="count">0</span>)
+</button>
+
+<div class="cart-panel" id="cartPanel" onclick="outsideClose(event)">
+  <div class="cart-box">
+    <div class="cart-top">
+      <h2>Your Cart</h2>
+      <button class="close" onclick="closeCart()">×</button>
+    </div>
+    <div id="cartItems"></div>
+    <div class="total" id="total">Total: $0.00</div>
+    <button class="btn" style="width:100%" onclick="demoCheckout()">
+      Demo checkout
+    </button>
+    <p class="note">Demonstration only. No payment is collected
+    and no order is placed.</p>
+  </div>
+</div>
 
 <script>
+const products = [
+  {name:"Adjustable Phone Stand",price:19.99},
+  {name:"Cable Organizer",price:12.99},
+  {name:"Foldable Laptop Stand",price:29.99},
+  {name:"Desk Essentials",price:24.99}
+];
+
 let cart = [];
 
-function addCart(product) {
-  cart.push(product);
-  document.getElementById('count').textContent = cart.length;
-  const message = document.getElementById('cartMessage');
-  message.textContent = product + ' added to demo cart!';
-  message.style.display = 'block';
-  setTimeout(() => message.style.display = 'none', 2500);
+function addCart(index){
+  const item = cart.find(x=>x.id===index);
+  if(item){item.qty++;}
+  else{cart.push({id:index,qty:1});}
+  renderCart();
+  alert(products[index].name+" added to your cart!");
 }
 
-function showCart() {
-  if(cart.length === 0) {
-    alert('Your demo cart is empty.');
-  } else {
-    alert('Demo cart:\n' + cart.join('\n') +
-    '\n\nThis is a demonstration only. Checkout is not enabled.');
-  }
+function renderCart(){
+  const count=cart.reduce((sum,x)=>sum+x.qty,0);
+  document.getElementById("count").textContent=count;
+
+  let total=0;
+  const area=document.getElementById("cartItems");
+  area.innerHTML="";
+
+  cart.forEach(item=>{
+    const p=products[item.id];
+    total+=p.price*item.qty;
+
+    const row=document.createElement("div");
+    row.className="cart-item";
+
+    const name=document.createElement("strong");
+    name.textContent=p.name;
+
+    const controls=document.createElement("div");
+    controls.className="quantity";
+
+    const minus=document.createElement("button");
+    minus.textContent="−";
+    minus.onclick=()=>changeQty(item.id,-1);
+
+    const qty=document.createElement("span");
+    qty.textContent=item.qty;
+
+    const plus=document.createElement("button");
+    plus.textContent="+";
+    plus.onclick=()=>changeQty(item.id,1);
+
+    controls.append(minus,qty,plus);
+    row.append(name,controls);
+    area.append(row);
+  });
+
+  document.getElementById("total").textContent=
+    "Total: $"+total.toFixed(2);
 }
+
+function changeQty(id,amount){
+  const item=cart.find(x=>x.id===id);
+  if(!item)return;
+  item.qty+=amount;
+  if(item.qty<=0){
+    cart=cart.filter(x=>x.id!==id);
+  }
+  renderCart();
+}
+
+function openCart(){
+  document.getElementById("cartPanel").style.display="flex";
+}
+function closeCart(){
+  document.getElementById("cartPanel").style.display="none";
+}
+function outsideClose(event){
+  if(event.target.id==="cartPanel")closeCart();
+}
+
+function filterProducts(){
+  const query=document.getElementById("search").value.toLowerCase();
+  let visible=0;
+  document.querySelectorAll(".product").forEach(card=>{
+    const match=card.dataset.name.includes(query);
+    card.style.display=match?"":"none";
+    if(match)visible++;
+  });
+  document.getElementById("empty").style.display=
+    visible===0?"block":"none";
+}
+
+function demoCheckout(){
+  alert("This is a demo store. Real checkout and payments are not enabled yet.");
+}
+renderCart();
 </script>
 
 </body>
